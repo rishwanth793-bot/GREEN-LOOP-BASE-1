@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GREEN LOOP | Carbon Capture Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-glow glow-one"></div><div class="page-glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="GREEN LOOP home"><span class="brand-mark">∞</span> GREEN<span>LOOP</span></a>
+    <nav aria-label="Main navigation"><a href="#process">Process</a><a href="#simulator">Simulator</a><a href="#impact">Impact</a></nav>
+    <a class="top-cta" href="#simulator">Run simulation <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> INDUSTRIAL CARBON UTILIZATION</p>
+        <h1>Make carbon<br><em>part of the loop.</em></h1>
+        <p class="hero-text">GREEN LOOP captures industrial CO₂ and turns it into valuable bioplastic and liquid carbon dioxide—making decarbonisation visible, measurable, and profitable.</p>
+        <div class="hero-actions"><a class="button primary" href="#simulator">Start simulation <span>→</span></a><a class="button text-button" href="#process">Explore the process <span>↓</span></a></div>
+        <div class="hero-proof"><div><strong>92%</strong><span>capture efficiency</span></div><div><strong>2</strong><span>useful carbon paths</span></div><div><strong>24/7</strong><span>live monitoring</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a factory and carbon capture loop">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="co2 c1">CO₂</div><div class="co2 c2">CO₂</div><div class="co2 c3">CO₂</div>
+        <div class="plant-scene"><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="chimney"><b></b></div><div class="tower"><i></i><i></i><i></i></div><div class="factory"><span></span><span></span><span></span><span></span><span></span></div><div class="ground"></div></div>
+        <div class="loop-label"><span class="pulse"></span> carbon becomes resource</div>
+      </div>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="section-heading"><p class="eyebrow"><i></i> HOW IT WORKS</p><h2>One emission stream.<br><em>Two useful outcomes.</em></h2><p>From factory exhaust to finished product, every stage is transparent and connected.</p></div>
+      <div class="process-line" aria-label="Carbon capture process"><div class="line-track"></div>
+        <article class="step"><span class="step-no">01</span><div class="step-icon factory-icon">▥</div><h3>Capture</h3><p>CO₂ is separated from industrial exhaust using a reusable amine solution.</p></article>
+        <article class="step"><span class="step-no">02</span><div class="step-icon">✦</div><h3>Purify</h3><p>High-purity carbon is recovered, dried and prepared for downstream use.</p></article>
+        <article class="step"><span class="step-no">03</span><div class="step-icon split-icon">Y</div><h3>Direct</h3><p>A smart valve allocates captured carbon between the two pathways.</p></article>
+        <article class="step"><span class="step-no">04</span><div class="step-icon">♻</div><h3>Utilize</h3><p>Carbon becomes PHA bioplastic or liquid CO₂ for industry.</p></article>
+      </div>
+    </section>
+
+    <section class="simulator" id="simulator">
+      <div class="sim-head"><div><p class="eyebrow"><i></i> LIVE DIGITAL TWIN</p><h2>Operate the <em>carbon loop.</em></h2></div><div class="system-live"><span></span> SYSTEM ONLINE</div></div>
+      <div class="control-panel">
+        <div class="control"><div class="control-label"><label for="inputRate">CO₂ input rate</label><output id="inputValue">200 <small>kg/hr</small></output></div><input id="inputRate" type="range" min="80" max="400" value="200" step="10" /></div>
+        <div class="control"><div class="control-label"><label for="bioSplit">Bioplastic allocation</label><output id="splitValue">60 <small>%</small></output></div><input id="bioSplit" type="range" min="20" max="80" value="60" step="5" /></div>
+        <button class="reset" id="resetSim" type="button">Reset values ↺</button>
+      </div>
+      <div class="plant-dashboard">
+        <div class="plant-flow" aria-label="Live plant flow diagram">
+          <div class="flow-node source"><span class="node-tag">INPUT</span><div class="node-symbol">▥</div><strong>Industry</strong><small><b id="plantInput">200</b> kg/hr CO₂</small></div>
+          <div class="flow-connector"><span class="particle"></span></div>
+          <div class="flow-node scrubber"><span class="node-tag">CAPTURE</span><div class="scrubber-tower"><i></i><i></i><i></i><b></b></div><strong>Amine scrubber</strong><small><b id="capturedRate">184</b> kg/hr captured</small></div>
+          <div class="flow-connector"><span class="particle delayed"></span></div>
+          <div class="flow-node purifier"><span class="node-tag">99% PURE</span><div class="node-symbol">✦</div><strong>Purification</strong><small>Ready to split</small></div>
+          <div class="split-point"><span class="particle delayed-two"></span><b>SMART<br>VALVE</b><div class="branch top"></div><div class="branch bottom"></div></div>
+          <div class="outcome bio"><span class="node-tag">PATH A</span><div class="node-symbol">♻</div><strong>PHA bioplastic</strong><small><b id="bioOutput">110</b> kg/hr</small></div>
+          <div class="outcome liquid"><span class="node-tag">PATH B</span><div class="tank"><i></i></div><strong>Liquid CO₂</strong><small><b id="liquidOutput">74</b> kg/hr</small></div>
+        </div>
+        <div class="metrics">
+          <div class="metric highlight"><span>CO₂ captured</span><strong id="metricCaptured">184 <small>kg/hr</small></strong><p><i>↑</i> 92% efficiency</p></div>
+          <div class="metric"><span>Daily revenue</span><strong id="metricRevenue">₹29,440</strong><p>at current allocation</p></div>
+          <div class="metric"><span>Net profit</span><strong id="metricProfit">₹17,888</strong><p>estimated per day</p></div>
+          <div class="metric"><span>Carbon avoided</span><strong id="metricAvoided">4.42 <small>t/day</small></strong><p>kept out of atmosphere</p></div>
+        </div>
+      </div>
+      <p class="sim-note">Adjust the controls to see allocation, output and economic impact update in real time.</p>
+    </section>
+
+    <section class="impact" id="impact">
+      <div class="impact-copy"><p class="eyebrow"><i></i> THE CIRCULAR ADVANTAGE</p><h2>Carbon is not waste.<br><em>It is feedstock.</em></h2><p>GREEN LOOP pairs measurable emission reduction with products that industry can use, sell, and scale.</p><a class="button primary" href="#simulator">Model your plant <span>→</span></a></div>
+      <div class="impact-grid"><div class="impact-card"><span>01</span><h3>Reduce</h3><p>Lower the volume of greenhouse gas released at source.</p></div><div class="impact-card active"><span>02</span><h3>Recover</h3><p>Extract high-purity CO₂ from the industrial flue stream.</p></div><div class="impact-card"><span>03</span><h3>Reinvent</h3><p>Create products that keep carbon useful and circulating.</p></div></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">∞</span> GREEN<span>LOOP</span></a><p>Industrial carbon, kept in motion.</p><span>© 2026 GREEN LOOP</span></footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
